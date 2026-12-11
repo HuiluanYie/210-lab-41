@@ -20,7 +20,7 @@ struct Task {
 void display(const vector<Task> &);
 void add_task(vector<Task> &, queue<Task> &);
 void complete_task(queue<Task> &, stack<Task> &);
-void reopen_task(stack<Task> &);
+void reopen_task(queue<Task> &, stack<Task> &);
 int remaining_time(queue<Task> &);
 
 int main() {
@@ -86,13 +86,13 @@ int main() {
             break;
 
         case 5:
-            reopen_task(completed);
+            reopen_task(waiting, completed);
             break;
         
         case 6:
             int r;
             r = remaining_time(waiting);
-            cout << "Estimated time needed for remaining tasks: " << r << " minutes.\n";
+            cout << "\nEstimated time needed for remaining tasks: " << r << " minutes.\n";
             break;
 
         case 7:
@@ -180,10 +180,34 @@ void complete_task(queue<Task> &waiting, stack<Task> &completed) {
     cout << waiting.size() << " tasks remaining.\n";
 }
 
-void reopen_task(stack<Task> & completed) {
+void reopen_task(queue<Task> & waiting, stack<Task> & completed) {
+    // reopen_task() reopens the most recently completed task
+    // arguments: the waiting queue and completed stack
+    // returns: none
+    if (waiting.empty()) {
+        cout << "You haven't completed anything yet.\n";
+        return;
+    }
 
+    Task t = completed.top();
+    completed.pop();
+    waiting.push(t);
+
+    cout << "Reopened: " << t.name << endl;
+    cout << waiting.size() << " tasks remaining.\n";
 }
 
 int remaining_time(queue<Task> & waiting) {
+    // remaining_time() calculates th
+    // arguments:
+    // returns:
+
+    int tot;
+
+    while (condition)
+    {
+        /* code */
+    }
+    
 
 }
