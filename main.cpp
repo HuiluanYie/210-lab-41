@@ -21,7 +21,7 @@ void display(const vector<Task> &);
 void add_task(vector<Task> &, queue<Task> &);
 void complete_task(queue<Task> &, stack<Task> &);
 void reopen_task(queue<Task> &, stack<Task> &);
-int remaining_time(queue<Task> &);
+int remaining_time(queue<Task>);
 
 int main() {
     // Variable declaration
@@ -34,7 +34,7 @@ int main() {
     // File input
     ifstream fin("tasks.txt");
     if (!fin) {
-        cout << "Failed to file\n";
+        cout << "Failed to open file\n";
         return -1;
     }
 
@@ -177,6 +177,7 @@ void complete_task(queue<Task> &waiting, stack<Task> &completed) {
     completed.push(t);
 
     cout << "Completed: " << t.name << endl;
+    cout << "Used time: " << t.minutes << " mins" << endl;
     cout << waiting.size() << " tasks remaining.\n";
 }
 
@@ -184,7 +185,7 @@ void reopen_task(queue<Task> & waiting, stack<Task> & completed) {
     // reopen_task() reopens the most recently completed task
     // arguments: the waiting queue and completed stack
     // returns: none
-    if (waiting.empty()) {
+    if (completed.empty()) {
         cout << "You haven't completed anything yet.\n";
         return;
     }
@@ -197,17 +198,15 @@ void reopen_task(queue<Task> & waiting, stack<Task> & completed) {
     cout << waiting.size() << " tasks remaining.\n";
 }
 
-int remaining_time(queue<Task> & waiting) {
-    // remaining_time() calculates th
-    // arguments:
-    // returns:
-
+int remaining_time(queue<Task> waiting) {
+    // remaining_time() calculates the time for waiting tasks
+    // arguments: the waiting queue
+    // returns: the total time
     int tot;
-
-    while (condition)
+    while (!waiting.empty())
     {
-        /* code */
+        tot += waiting.front().minutes;
+        waiting.pop();
     }
-    
-
+    return tot;
 }
