@@ -20,7 +20,8 @@ struct Task {
 void display(const vector<Task> &);
 void add_task(vector<Task> &, queue<Task> &);
 void complete_task(queue<Task> &, stack<Task> &);
-int rem(queue<Task> &)
+void reopen_task(stack<Task> &);
+int remaining_time(queue<Task> &);
 
 int main() {
     // Variable declaration
@@ -85,11 +86,13 @@ int main() {
             break;
 
         case 5:
-            cout << "Coming soon\n";
+            reopen_task(completed);
             break;
         
         case 6:
-            cout << "Coming soon\n";
+            int r;
+            r = remaining_time(waiting);
+            cout << "Estimated time needed for remaining tasks: " << r << " minutes.\n";
             break;
 
         case 7:
@@ -164,8 +167,23 @@ void complete_task(queue<Task> &waiting, stack<Task> &completed) {
     // complete_task() completes the task at the front of the queue
     // arguments: the waiting queue and completed stack
     // returns: none
+    if (waiting.empty()) {
+        cout << "You finished all tasks for now.\n";
+        return;
+    }
+
     Task t = waiting.front();
     waiting.pop();
     completed.push(t);
+
+    cout << "Completed: " << t.name << endl;
+    cout << waiting.size() << " tasks remaining.\n";
 }
 
+void reopen_task(stack<Task> & completed) {
+
+}
+
+int remaining_time(queue<Task> & waiting) {
+
+}
