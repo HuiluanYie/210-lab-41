@@ -202,7 +202,7 @@ int remaining_time(queue<Task> waiting) {
     // remaining_time() calculates the time for waiting tasks
     // arguments: the waiting queue
     // returns: the total time
-    int tot;
+    int tot = 0;
     while (!waiting.empty())
     {
         tot += waiting.front().minutes;
