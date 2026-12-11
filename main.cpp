@@ -19,6 +19,8 @@ struct Task {
 // Function prototypes
 void display(const vector<Task> &);
 void add_task(vector<Task> &, queue<Task> &);
+void complete_task(queue<Task> &, stack<Task> &);
+int rem(queue<Task> &)
 
 int main() {
     // Variable declaration
@@ -71,7 +73,7 @@ int main() {
             break;
 
         case 2:
-            add_task(tasks);
+            add_task(tasks, waiting);
             break;
         
         case 3:
@@ -79,7 +81,7 @@ int main() {
             break;
 
         case 4:
-            
+            complete_task(waiting, completed);
             break;
 
         case 5:
@@ -119,8 +121,8 @@ void display(const vector<Task> & tasks) {
 }
 
 void add_task(vector<Task> & tasks, queue<Task> & waiting) {
-    // add_task() adds a task to the vector
-    // arguments: the vector of tasks
+    // add_task() adds a task
+    // arguments: the vector of tasks, and the queue of waiting tasks
     // returns: none
     Task t;
     bool valid;
@@ -157,3 +159,13 @@ void add_task(vector<Task> & tasks, queue<Task> & waiting) {
     tasks.push_back(t);
     waiting.push(t);
 }
+
+void complete_task(queue<Task> &waiting, stack<Task> &completed) {
+    // complete_task() completes the task at the front of the queue
+    // arguments: the waiting queue and completed stack
+    // returns: none
+    Task t = waiting.front();
+    waiting.pop();
+    completed.push(t);
+}
+
