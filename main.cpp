@@ -1,0 +1,149 @@
+// COMSC-210 | Lab 41 | Huiluan Yie
+#include <iostream>
+#include <fstream>
+#include <iomanip>
+#include <string>
+#include <vector>
+using namespace std;
+
+const int W1 = 10, W2 = 30;
+
+struct Task {
+    int id;
+    string name;
+    int minutes;
+};
+
+// Function prototypes
+void display(const vector<Task> &);
+void add_task(vector<Task> &);
+
+int main() {
+    // Variable declaration
+    int choice;
+    vector<Task> tasks;
+    Task t;
+    
+    // File input
+    ifstream fin("tasks.txt");
+    if (!fin) {
+        cout << "Failed to file\n";
+        return -1;
+    }
+
+    while (fin >> t.id)
+    {
+        fin.ignore();
+        getline(fin, t.name);
+        fin >> t.minutes;
+        tasks.push_back(t);
+    }
+    
+    fin.close();
+
+    do
+    {
+        // menu
+        cout << "\n========== TASK MANAGER ==========\n";
+        cout << "[1] View all tasks\n";
+        cout << "[2] Add a task\n";
+        cout << "[3] Search for a task by ID\n";
+        cout << "[4] Complete the next task\n";
+        cout << "[5] Reopen the most recently completed task\n";
+        cout << "[6] Calculate remaining time needed\n";
+        cout << "[7] Exit\n";
+        cout << "Choice --> ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            display(tasks);
+            break;
+
+        case 2:
+            add_task(tasks);
+            break;
+        
+        case 3:
+            cout << "Coming soon\n";
+            break;
+
+        case 4:
+            cout << "Coming soon\n";
+            break;
+
+        case 5:
+            cout << "Coming soon\n";
+            break;
+        
+        case 6:
+            cout << "Coming soon\n";
+            break;
+
+        case 7:
+            cout << "Exiting.\n";
+            break;
+        
+        default:
+            cout << "Invalid choice.\n";
+            break;
+        }
+    } while (choice != 7);
+
+    return 0;
+}
+
+// Function definitions
+void display(const vector<Task> & tasks) {
+    // display() displays every task in the vector
+    // arguments: the vector of tasks
+    // returns: none
+    cout << endl;
+    cout << left << setw(W1) << "ID" << setw(W2) << "Task" << "Minutes\n";
+
+    cout << "--------------------------------------------------\n";
+
+    for (Task task : tasks) {
+        cout << setw(W1) << task.id << setw(W2) << task.name << task.minutes << endl;
+    }
+}
+
+void add_task(vector<Task> & tasks) {
+    // add_task() adds a task to the vector
+    // arguments: the vector of tasks
+    // returns: none
+    Task t;
+    bool valid;
+    
+    // get ID
+    do
+    {
+        cout << "Enter task ID: ";
+        cin >> t.id;
+        valid = true;
+        for (Task task : tasks) {// input validation
+            if (task.id == t.id) {
+                cout << "That task ID already exists.\n";
+                valid = false;
+            }
+        }
+    } while (!valid);
+
+    // get name
+    cout << "Enter task name: ";
+    cin.ignore();
+    getline(cin, t.name);
+
+    // get time
+    do
+    {
+        cout << "Enter time to finish the task(in min): ";
+        cin >> t.minutes;
+        if (t.minutes < 0) {
+            cout << "Invalid time.\n";
+        }
+    } while (t.minutes < 0);
+    
+    tasks.push_back(t);
+}
