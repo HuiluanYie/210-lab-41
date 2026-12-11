@@ -4,6 +4,8 @@
 #include <iomanip>
 #include <string>
 #include <vector>
+#include <queue>
+#include <stack>
 using namespace std;
 
 const int W1 = 10, W2 = 30;
@@ -16,13 +18,15 @@ struct Task {
 
 // Function prototypes
 void display(const vector<Task> &);
-void add_task(vector<Task> &);
+void add_task(vector<Task> &, queue<Task> &);
 
 int main() {
     // Variable declaration
     int choice;
     vector<Task> tasks;
     Task t;
+    queue<Task> waiting;
+    stack<Task> completed;
     
     // File input
     ifstream fin("tasks.txt");
@@ -40,6 +44,11 @@ int main() {
     }
     
     fin.close();
+
+    // fill up the waiting queue
+    for (Task task : tasks) {
+        waiting.push(task);
+    }
 
     do
     {
@@ -70,7 +79,7 @@ int main() {
             break;
 
         case 4:
-            cout << "Coming soon\n";
+            
             break;
 
         case 5:
@@ -109,7 +118,7 @@ void display(const vector<Task> & tasks) {
     }
 }
 
-void add_task(vector<Task> & tasks) {
+void add_task(vector<Task> & tasks, queue<Task> & waiting) {
     // add_task() adds a task to the vector
     // arguments: the vector of tasks
     // returns: none
@@ -146,4 +155,5 @@ void add_task(vector<Task> & tasks) {
     } while (t.minutes < 0);
     
     tasks.push_back(t);
+    waiting.push(t);
 }
